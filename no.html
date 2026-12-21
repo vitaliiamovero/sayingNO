@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Art of Saying No</title>
+<style>
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    padding: 8px;
+  }
+  .card {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 190px;
+    background: #ffffff;
+    border: 1px solid #d9e2ec;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    padding: 16px;
+    box-sizing: border-box;
+    text-align: center;
+    overflow: hidden;
+  }
+  .prompt {
+    font-size: 14px;
+    font-weight: 600;
+    color: #243b53;
+    margin: 0 0 6px;
+  }
+  .sub {
+    font-size: 12px;
+    color: #627d98;
+    min-height: 18px;
+    margin: 0 0 16px;
+  }
+  .btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  #yesBtn {
+    background: #2f855a;
+    color: #fff;
+    position: absolute;
+    left: 24%;
+    top: 118px;
+  }
+  #yesBtn:hover { background: #276749; }
+  #noBtn {
+    background: #e2e8f0;
+    color: #102a43;
+    position: absolute;
+    left: 56%;
+    top: 118px;
+  }
+  #resetBtn {
+    display: none;
+    background: #334e68;
+    color: #fff;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="card" id="box">
+    <p class="prompt">“Can you run an extra weekend workshop next week?”</p>
+    <p class="sub" id="msg">Try clicking “No” if you’re already booked…</p>
+    <button class="btn" id="yesBtn">Yes, sure!</button>
+    <button class="btn" id="noBtn">No, thanks</button>
+    <button class="btn" id="resetBtn">Play again</button>
+  </div>
+
+<script>
+  const box = document.getElementById("box");
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const msg = document.getElementById("msg");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const excuses = [
+    "Wait… what if they don’t invite me again?",
+    "Oops! My inner people-pleaser moved it.",
+    "“It’s great exposure!” — try again.",
+    "Almost! One more try…"
+  ];
+  let dodges = 0;
+  const maxDodges = 4;
+
+  function moveNoButton() {
+    if (dodges >= maxDodges) {
+      msg.textContent = "Okay, you caught it. You’re allowed to say NO.";
+      return;
+    }
+    const maxX = box.clientWidth - noBtn.offsetWidth - 16;
+    const maxY = box.clientHeight - noBtn.offsetHeight - 16;
+    const randX = Math.max(12, Math.floor(Math.random() * maxX));
+    const randY = Math.max(76, Math.floor(Math.random() * maxY));
+    noBtn.style.left = randX + "px";
+    noBtn.style.top = randY + "px";
+    msg.textContent = excuses[dodges];
+    dodges++;
+  }
+
+  noBtn.addEventListener("mouseenter", moveNoButton);
+  noBtn.addEventListener("touchstart", (e) => {
+    if (dodges < maxDodges) {
+      e.preventDefault();
+      moveNoButton();
+    }
+  });
+
+  noBtn.addEventListener("click", () => {
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    resetBtn.style.display = "inline-block";
+    msg.textContent = "Boundary protected! Your weekend battery thanks you.";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    resetBtn.style.display = "inline-block";
+    msg.textContent = "Classic yes-reflex! Check your Energy Management Wheel later 😉";
+  });
+
+  resetBtn.addEventListener("click", () => {
+    dodges = 0;
+    yesBtn.style.display = "inline-block";
+    noBtn.style.display = "inline-block";
+    resetBtn.style.display = "none";
+    noBtn.style.left = "56%";
+    noBtn.style.top = "118px";
+    msg.textContent = "Try clicking “No” if you’re already booked…";
+  });
+</script>
+</body>
+</html>
